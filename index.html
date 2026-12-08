@@ -3,96 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Firsmont — монтажные работы</title>
-<meta name="description" content="ИП Фирсов Сергей — монтажные работы. Оставьте заявку, отвечу в течение дня.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e8590c'/><text x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>F</text></svg>">
+<title>Firsmont — оптоволокно, сети и Wi-Fi</title>
+<meta name="description" content="ИП Фирсов С.А. — монтаж оптоволокна и слаботочных сетей, прокладка интернета, настройка роутеров и Wi-Fi. Оставьте заявку — отвечу в течение дня.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><circle cx='16' cy='16' r='5' fill='%2322d3ee'/><path d='M4 16h7M21 16h7' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/></svg>">
 <style>
-  :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--muted:#6b6a66;--line:#e4e2dc;--accent:#e8590c;--accent-ink:#fff}
-  @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#efede8;--muted:#a3a19b;--line:#2f2e2b}}
+  :root{
+    --bg:#070b14;--bg2:#0c1322;--card:#101a2e;--line:#1d2a44;
+    --ink:#eaf1ff;--muted:#8fa0bf;--cyan:#22d3ee;--blue:#3b82f6;--violet:#a78bfa;--ok:#34d399;
+    --grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 50%,#a78bfa 100%);
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
-  header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .logo{font-weight:800;font-size:22px;letter-spacing:.5px}
-  .logo span{color:var(--accent)}
-  .hdr-contacts a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:16px}
-  .hero{padding:56px 0 48px}
-  .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 16px}
-  .hero p{color:var(--muted);font-size:18px;max-width:560px;margin:0 0 28px}
-  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:14px 26px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
-  .btn:hover{filter:brightness(1.07)}
-  section{padding:40px 0}
-  h2{font-size:28px;margin:0 0 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .card h3{margin:0 0 6px;font-size:18px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  /* шапка */
+  header{position:sticky;top:0;z-index:10;background:rgba(7,11,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-decoration:none}
+  .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .menu{display:flex;gap:22px;font-size:15px}
+  .menu a{text-decoration:none;color:var(--muted)} .menu a:hover{color:var(--ink)}
+  .phone{font-weight:700;text-decoration:none;white-space:nowrap}
+  @media (max-width:820px){.menu{display:none}}
+  /* герой */
+  .hero{position:relative;padding:72px 0 56px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-200px -20% auto;height:600px;background:radial-gradient(closest-side,rgba(34,211,238,.18),transparent),radial-gradient(closest-side at 80% 40%,rgba(167,139,250,.16),transparent);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{order:-1;max-width:460px}}
+  .tag{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px;background:var(--bg2)}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;margin:18px 0 18px;letter-spacing:-.02em}
+  h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:19px;max-width:560px;margin:0 0 30px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:15px 24px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .btn-main{background:var(--grad);color:#06101f;box-shadow:0 10px 30px -10px rgba(34,211,238,.6)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(34,211,238,.8)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--cyan)}
+  .stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+  .stats div{font-size:14px;color:var(--muted)} .stats b{display:block;font-size:22px;color:var(--ink)}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .pulse{stroke-dasharray:14 220;animation:run 3.2s linear infinite}
+  .pulse.d2{animation-delay:-1.1s}.pulse.d3{animation-delay:-2.2s}
+  @keyframes run{to{stroke-dashoffset:-234}}
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+  /* секции */
+  section{padding:72px 0}
+  .kicker{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:10px 0 14px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 36px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:26px;overflow:hidden;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(34,211,238,.5);transform:translateY(-3px)}
+  .card svg{width:56px;height:56px;margin-bottom:16px}
+  .card h3{margin:0 0 8px;font-size:20px}
   .card p{margin:0;color:var(--muted)}
-  form{display:grid;gap:12px;max-width:560px}
-  input,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-  textarea{min-height:120px;resize:vertical}
+  .card ul{margin:12px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+  .card li{padding-left:18px;position:relative;margin:4px 0}
+  .card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--cyan)}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .step{counter-increment:s;padding:24px;border-left:2px solid var(--line)}
+  .step::before{content:"0" counter(s);display:block;font-weight:800;font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+  .step h3{margin:0 0 6px;font-size:18px} .step p{margin:0;color:var(--muted)}
+  /* FAQ */
+  .faq{max-width:820px}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px}
+  summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:600;font-size:17px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--cyan);transition:transform .2s}
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  details p{margin:0;padding:0 20px 18px;color:var(--muted)}
+  /* форма */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  @media (max-width:860px){.contact{grid-template-columns:1fr}}
+  form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  input,textarea,select{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
+  textarea{min-height:110px;resize:vertical}
   .hp{position:absolute;left:-9999px}
   .agree{font-size:13px;color:var(--muted)}
-  #status{font-weight:600}
-  table{border-collapse:collapse;width:100%;max-width:640px}
-  td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  td:first-child{color:var(--muted);width:45%;padding-right:12px}
-  footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+  #status{font-weight:600;min-height:1.4em}
+  .ways{display:grid;gap:12px;margin-top:20px}
+  .way{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card)}
+  .way:hover{border-color:var(--cyan)}
+  .way svg{width:28px;height:28px;flex:none}
+  .way small{display:block;color:var(--muted)}
+  table{border-collapse:collapse;width:100%}
+  td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{color:var(--muted);width:42%;padding-right:12px}
+  footer{padding:32px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">FIRS<span>MONT</span></div>
-    <div class="hdr-contacts">
-      <a href="tel:+79652793371">+7 (965) 279-33-71</a>
-      <a href="mailto:info@firsmont.ru">info@firsmont.ru</a>
-    </div>
-  </header>
 
-  <div class="hero">
-    <h1>Монтажные работы — аккуратно и в срок</h1>
-    <p>Работаю сам, без посредников: выезд, замер, смета и монтаж. Оставьте заявку — свяжусь с вами в течение дня.</p>
-    <a class="btn" href="#form">Оставить заявку</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101a2e"/><circle cx="16" cy="16" r="5" fill="#22d3ee"/><path d="M4 16h7M21 16h7" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>FIRS<b>MONT</b></span>
+    </a>
+    <nav class="menu">
+      <a href="#services">Услуги</a><a href="#how">Как работаю</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+79652793371">+7 (965) 279-33-71</a>
   </div>
+</header>
 
-  <section>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Принимаю заявки</span>
+      <h1>Монтаж оптоволокна <span>и сетей под ключ</span></h1>
+      <p class="lead">Частный монтажник, не провайдер. Прокладываю оптику и витую пару, подключаю и настраиваю роутеры и Wi-Fi — от любого вашего провайдера. Квартиры, дома, офисы и объекты.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#contact">Оставить заявку</a>
+        <a class="btn btn-ghost" href="tel:+79652793371">Позвонить</a>
+      </div>
+      <div class="stats">
+        <div><b>Оптика</b>сварка и разварка</div>
+        <div><b>СКС</b>витая пара, шкафы</div>
+        <div><b>Wi-Fi</b>без мёртвых зон</div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 400">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- волокна -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M0 90 C120 90 150 200 240 200" stroke="#1d2a44" stroke-width="10"/>
+          <path d="M0 200 H240" stroke="#1d2a44" stroke-width="10"/>
+          <path d="M0 310 C120 310 150 200 240 200" stroke="#1d2a44" stroke-width="10"/>
+          <path class="pulse" d="M0 90 C120 90 150 200 240 200" stroke="url(#g)" stroke-width="4"/>
+          <path class="pulse d2" d="M0 200 H240" stroke="url(#g)" stroke-width="4"/>
+          <path class="pulse d3" d="M0 310 C120 310 150 200 240 200" stroke="url(#g)" stroke-width="4"/>
+        </g>
+        <!-- роутер -->
+        <circle cx="330" cy="200" r="140" fill="url(#glow)"/>
+        <g transform="translate(250 160)">
+          <rect x="0" y="40" width="160" height="56" rx="14" fill="#101a2e" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="26" cy="68" r="5" fill="#34d399"/><circle cx="46" cy="68" r="5" fill="#22d3ee"/><circle cx="66" cy="68" r="5" fill="#22d3ee"/><circle cx="86" cy="68" r="5" fill="#1d2a44"/>
+          <rect x="110" y="60" width="34" height="16" rx="4" fill="#0c1322" stroke="#1d2a44"/>
+          <path d="M30 40 L22 0" stroke="#8fa0bf" stroke-width="5" stroke-linecap="round"/>
+          <path d="M130 40 L138 0" stroke="#8fa0bf" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <!-- волны Wi-Fi -->
+        <g fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round">
+          <path d="M290 120 a56 56 0 0 1 80 0" opacity=".95"/>
+          <path d="M268 96 a88 88 0 0 1 124 0" opacity=".6"/>
+          <path d="M246 72 a120 120 0 0 1 168 0" opacity=".3"/>
+        </g>
+        <!-- устройства -->
+        <g fill="#101a2e" stroke="#1d2a44" stroke-width="2">
+          <rect x="262" y="300" width="56" height="40" rx="6"/>
+          <rect x="336" y="292" width="34" height="56" rx="7"/>
+          <rect x="390" y="302" width="64" height="38" rx="5"/>
+        </g>
+        <g stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".7">
+          <path d="M310 256 L290 300"/><path d="M330 256 V292"/><path d="M350 256 L420 302"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="kicker">Услуги</div>
     <h2>Что делаю</h2>
+    <p class="sub">Беру объект целиком: от ввода оптики в здание до стабильного Wi-Fi в каждой комнате.</p>
     <div class="grid">
-      <div class="card"><h3>Электромонтаж</h3><p>Проводка, розетки и выключатели, щиты, освещение.</p></div>
-      <div class="card"><h3>Сантехника</h3><p>Трубы, смесители, водонагреватели, подключение техники.</p></div>
-      <div class="card"><h3>Климат и вентиляция</h3><p>Монтаж кондиционеров, вытяжек и вентиляции.</p></div>
-      <div class="card"><h3>Оборудование</h3><p>Сборка, установка и подключение оборудования и мебели.</p></div>
+      <div class="card">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c1322"/><path d="M8 34 C20 34 22 22 34 22 H48" fill="none" stroke="#1d2a44" stroke-width="6" stroke-linecap="round"/><path d="M8 34 C20 34 22 22 34 22 H48" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="22" r="4" fill="#a78bfa"/></svg>
+        <h3>Оптоволокно</h3>
+        <p>Монтаж ВОЛС и ввод оптики в дом или офис.</p>
+        <ul><li>Сварка и разварка волокон</li><li>Оптические муфты и кроссы</li><li>Подключение по GPON / FTTx</li></ul>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c1322"/><rect x="12" y="14" width="32" height="28" rx="4" fill="none" stroke="#3b82f6" stroke-width="2.5"/><g fill="#22d3ee"><rect x="17" y="20" width="5" height="5" rx="1"/><rect x="25" y="20" width="5" height="5" rx="1"/><rect x="33" y="20" width="5" height="5" rx="1"/><rect x="17" y="30" width="5" height="5" rx="1"/><rect x="25" y="30" width="5" height="5" rx="1"/><rect x="33" y="30" width="5" height="5" rx="1"/></g></svg>
+        <h3>Слаботочные сети</h3>
+        <p>Структурированные кабельные системы под ключ.</p>
+        <ul><li>Прокладка витой пары</li><li>Монтаж сетевых шкафов и патч-панелей</li><li>Розетки RJ-45, маркировка, тестирование</li></ul>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c1322"/><g fill="none" stroke-linecap="round"><path d="M16 26 a17 17 0 0 1 24 0" stroke="#22d3ee" stroke-width="3"/><path d="M21 32 a10 10 0 0 1 14 0" stroke="#3b82f6" stroke-width="3"/><path d="M11 20 a24 24 0 0 1 34 0" stroke="#a78bfa" stroke-width="3" opacity=".7"/></g><circle cx="28" cy="38" r="3" fill="#22d3ee"/></svg>
+        <h3>Роутеры и Wi-Fi</h3>
+        <p>Настройка так, чтобы интернет был везде.</p>
+        <ul><li>Настройка роутеров любых брендов</li><li>Mesh-системы и точки доступа</li><li>Устранение мёртвых зон</li></ul>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c1322"/><path d="M14 40 V24 L28 14 L42 24 V40 Z" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 14 V40 M14 32 H42" stroke="#22d3ee" stroke-width="2" stroke-dasharray="3 3"/></svg>
+        <h3>Интернет под ключ</h3>
+        <p>Для квартир, частных домов, офисов и магазинов.</p>
+        <ul><li>Проект и разводка сети по объекту</li><li>Подключение камер, ТВ, ПК, принтеров</li><li>Диагностика и ремонт существующей сети</li></ul>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="kicker">Процесс</div>
     <h2>Как работаю</h2>
-    <div class="grid">
-      <div class="card"><h3>1. Заявка</h3><p>Опишите задачу в форме или позвоните.</p></div>
-      <div class="card"><h3>2. Выезд и смета</h3><p>Приеду, оценю объём, назову точную стоимость.</p></div>
-      <div class="card"><h3>3. Монтаж</h3><p>Выполняю работы в согласованные сроки.</p></div>
-      <div class="card"><h3>4. Документы</h3><p>Работаю официально как ИП: договор, акт, чек.</p></div>
+    <p class="sub">Без посредников — вы общаетесь напрямую с тем, кто делает работу.</p>
+    <div class="steps">
+      <div class="step"><h3>Заявка</h3><p>Опишите задачу в форме или позвоните — уточню детали.</p></div>
+      <div class="step"><h3>Осмотр и смета</h3><p>Приеду, посмотрю объект, назову стоимость до начала работ.</p></div>
+      <div class="step"><h3>Монтаж</h3><p>Прокладка, сварка, подключение и настройка оборудования.</p></div>
+      <div class="step"><h3>Проверка и сдача</h3><p>Тестирую линию и скорость, показываю результат, подписываем акт.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="form">
-    <h2>Обратная связь</h2>
+<section id="faq">
+  <div class="wrap faq">
+    <div class="kicker">FAQ</div>
+    <h2>Частые вопросы</h2>
+    <details><summary>Сколько стоит работа?</summary><p>Зависит от объекта: длины трассы, количества точек, типа кабеля и оборудования. Точную цену называю после осмотра или по фото и описанию — до начала работ, без сюрпризов.</p></details>
+    <details><summary>Можно ли завести оптику в частный дом?</summary><p>Да. Прокладываю оптический кабель от точки подключения провайдера до дома, делаю ввод, сварку и устанавливаю оптический терминал. Дальше разводим сеть и Wi-Fi по дому.</p></details>
+    <details><summary>Wi-Fi не добивает до дальних комнат. Что делать?</summary><p>Обычно помогает правильное размещение роутера, mesh-система или дополнительные точки доступа по кабелю. Приеду, замерю сигнал и подберу решение под ваш дом или офис.</p></details>
+    <details><summary>Настраиваете роутеры, купленные самостоятельно?</summary><p>Да, настраиваю роутеры любых производителей: подключение к провайдеру, Wi-Fi, гостевая сеть, родительский контроль, проброс портов, обновление прошивки.</p></details>
+    <details><summary>Вы провайдер? Интернет подключаете вы?</summary><p>Нет, я монтажник. Интернет вам даёт ваш провайдер, а я делаю всё «железное»: прокладываю кабель и оптику, монтирую оборудование и настраиваю сеть. Работаю с любыми провайдерами — договор с ними остаётся вашим.</p></details>
+    <details><summary>Оборудование ваше или моё?</summary><p>Как удобнее. Могу работать с вашим оборудованием или помочь подобрать и купить подходящее — кабель, роутер, шкаф, точки доступа.</p></details>
+    <details><summary>Работаете с организациями?</summary><p>Да, работаю официально как ИП: договор, счёт, акт выполненных работ. Подходит для офисов, магазинов, складов и других объектов.</p></details>
+    <details><summary>Как быстро сможете приехать?</summary><p>Оставьте заявку или позвоните — свяжусь в течение дня и согласуем удобное время выезда.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap contact">
+    <div>
+      <div class="kicker">Контакты</div>
+      <h2>Оставьте заявку</h2>
+      <p class="sub">Опишите задачу — перезвоню, уточню детали и назову стоимость.</p>
+      <div class="ways">
+        <a class="way" href="tel:+79652793371">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8 4h4l2 6-3 2a14 14 0 0 0 5 5l2-3 6 2v4a2 2 0 0 1-2 2A18 18 0 0 1 6 6a2 2 0 0 1 2-2z" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><b>+7 (965) 279-33-71</b><small>Позвонить</small></div>
+        </a>
+        <a class="way" href="mailto:info@firsmont.ru">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M4 8l10 7 10-7" fill="none" stroke="#22d3ee" stroke-width="2"/></svg>
+          <div><b>info@firsmont.ru</b><small>Написать на почту</small></div>
+        </a>
+      </div>
+    </div>
     <form id="lead" action="https://formsubmit.co/ajax/info@firsmont.ru" method="post">
       <input type="hidden" name="_subject" value="Заявка с сайта firsmont.ru">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input name="Имя" placeholder="Ваше имя" required maxlength="100">
-      <input name="Телефон" type="tel" placeholder="Телефон" required maxlength="40">
-      <input name="email" type="email" placeholder="E-mail (необязательно)" maxlength="100">
-      <textarea name="Сообщение" placeholder="Что нужно сделать" maxlength="3000"></textarea>
+      <input name="Имя" placeholder="Ваше имя" required maxlength="100" autocomplete="name">
+      <input name="Телефон" type="tel" placeholder="Телефон" required maxlength="40" autocomplete="tel">
+      <select name="Услуга">
+        <option>Оптоволокно</option>
+        <option>Слаботочные сети / кабель</option>
+        <option>Роутер и Wi-Fi</option>
+        <option>Интернет под ключ</option>
+        <option>Другое</option>
+      </select>
+      <textarea name="Сообщение" placeholder="Опишите задачу: объект, адрес, что нужно сделать" maxlength="3000"></textarea>
       <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="agree">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для ответа на заявку.</div>
-      <div><button class="btn" type="submit">Отправить</button></div>
+      <div><button class="btn btn-main" type="submit">Отправить заявку</button></div>
       <div id="status" role="status"></div>
     </form>
-  </section>
+  </div>
+</section>
 
-  <section>
+<section id="requisites">
+  <div class="wrap" style="max-width:720px;margin-left:max(16px,calc((100% - 1120px)/2 + 16px))">
+    <div class="kicker">Реквизиты</div>
     <h2>Реквизиты</h2>
     <table>
       <tr><td>Наименование</td><td>Индивидуальный предприниматель Фирсов Сергей Александрович</td></tr>
@@ -100,10 +287,17 @@
       <tr><td>Телефон</td><td>+7 (965) 279-33-71</td></tr>
       <tr><td>E-mail</td><td>info@firsmont.ru</td></tr>
     </table>
-  </section>
+  </div>
+</section>
+</main>
 
-  <footer>© <span id="y"></span> ИП Фирсов С. · firsmont.ru</footer>
-</div>
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> ИП Фирсов С.А. · firsmont.ru</span>
+    <span>Оптоволокно · Слаботочные сети · Wi-Fi</span>
+  </div>
+</footer>
+
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 const f=document.getElementById('lead'),s=document.getElementById('status');
