@@ -40,6 +40,7 @@
   .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:15px 24px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
   .btn-main{background:var(--grad);color:#06101f;box-shadow:0 10px 30px -10px rgba(34,211,238,.6)}
   .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(34,211,238,.8)}
+  .btn:disabled{opacity:.65;cursor:wait;transform:none}
   .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .btn-ghost:hover{border-color:var(--cyan)}
   .stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
@@ -302,13 +303,18 @@
 document.getElementById('y').textContent=new Date().getFullYear();
 const f=document.getElementById('lead'),s=document.getElementById('status');
 f.addEventListener('submit',async e=>{
-  e.preventDefault();s.textContent='Отправляю…';
+  e.preventDefault();
+  const b=f.querySelector('button[type=submit]');
+  if(b.disabled)return;
+  b.disabled=true;b.textContent='Отправляю…';s.textContent='';
+  const t=setTimeout(()=>{s.textContent='Заявка отправляется, это может занять до двух минут. Пожалуйста, не закрывайте страницу. Если вопрос срочный, позвоните: +7 (965) 279-33-71';},5000);
   try{
-    const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+    const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),keepalive:true});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)!=='true')throw 0;
     f.reset();s.textContent='Спасибо! Заявка отправлена, скоро свяжусь.';
   }catch(_){s.textContent='Не удалось отправить. Позвоните или напишите на info@firsmont.ru';}
+  finally{clearTimeout(t);b.disabled=false;b.textContent='Отправить заявку';}
 });
 </script>
 </body>
